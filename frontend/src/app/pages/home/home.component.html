@@ -1,0 +1,213 @@
+<!-- Hero Section -->
+<section class="hero-section text-center">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <h1 class="display-4 fw-bold mb-4">All Home Services at Your Doorstep</h1>
+        <p class="lead mb-4">Professional, reliable, and verified service providers for all your home needs. Get quality services delivered right to your home with just a few clicks.</p>
+        <div class="hero-stats mb-4">
+          <div class="row text-center">
+            <div class="col-md-4">
+              <div class="stat-item">
+                <h3 class="stat-number">10,000+</h3>
+                <p class="stat-label">Happy Customers</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-item">
+                <h3 class="stat-number">500+</h3>
+                <p class="stat-label">Expert Professionals</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-item">
+                <h3 class="stat-number">24/7</h3>
+                <p class="stat-label">Service Available</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg px-5" (click)="bookService()">Book a Service Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+  <div class="container-fluid px-5">
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h2 class="fw-bold text-primary">Most Booked Services 🔥</h2>
+        <p class="text-muted">Popular services trusted by thousands</p>
+      </div>
+    </div>
+    
+    <div class="popular-slider">
+      <div class="slider-container">
+        <div class="slider-track" #sliderTrack>
+          <div class="slider-card" *ngFor="let service of popularServices">
+            <div class="card service-card h-100 text-center p-4">
+              <div class="card-body">
+                <div class="service-image mb-3">
+                  <img [src]="service.image" [alt]="service.name" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="service-icon mb-2">{{service.icon}}</div>
+                <h5 class="card-title">{{service.name}}</h5>
+                <p class="card-text">{{service.description}}</p>
+                <div class="price-tag mb-3">{{service.price}}</div>
+                <button class="btn btn-light" (click)="bookService()">Book Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="slider-btn prev" (click)="slideLeft()">&lt;</button>
+      <button class="slider-btn next" (click)="slideRight()">&gt;</button>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5">
+  <div class="container-fluid px-5">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=600&h=450&fit=crop&auto=format" alt="Professional Services" class="about-img">
+      </div>
+      <div class="col-md-6">
+        <h2 class="fw-bold text-primary mb-4">Why Choose HomeCare Services?</h2>
+        <div class="feature-item mb-3">
+          <h5 class="text-success">🏆 Trusted Professionals</h5>
+          <p class="text-muted">All our service providers are background verified and highly skilled professionals.</p>
+        </div>
+        <div class="feature-item mb-3">
+          <h5 class="text-success">⚡ Quick Response</h5>
+          <p class="text-muted">Get instant booking confirmation and same-day service availability.</p>
+        </div>
+        <div class="feature-item mb-3">
+          <h5 class="text-success">💯 Quality Guarantee</h5>
+          <p class="text-muted">100% satisfaction guaranteed with our premium quality services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 how-it-works-section">
+  <div class="container-fluid">
+    <div class="row text-center mb-5">
+      <div class="col-12">
+        <h2 class="fw-bold text-primary">How It Works</h2>
+        <p class="text-muted">Simple steps to get your home services done</p>
+      </div>
+    </div>
+    <div class="row text-center g-4 px-5">
+      <div class="col-md-4">
+        <div class="step-card-new">
+          <div class="step-number">1</div>
+          <div class="step-icon-wrapper">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=300&fit=crop&auto=format" alt="Choose Service" class="step-img">
+          </div>
+          <h5 class="text-primary mt-3 fw-bold">Choose Service</h5>
+          <p class="text-muted">Select from our wide range of home services</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card-new">
+          <div class="step-number">2</div>
+          <div class="step-icon-wrapper">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=300&fit=crop&auto=format" alt="Book Online" class="step-img">
+          </div>
+          <h5 class="text-primary mt-3 fw-bold">Book Online</h5>
+          <p class="text-muted">Schedule your preferred date and time</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card-new">
+          <div class="step-number">3</div>
+          <div class="step-icon-wrapper">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=300&h=300&fit=crop&auto=format" alt="Get Service" class="step-img">
+          </div>
+          <h5 class="text-primary mt-3 fw-bold">Get Service</h5>
+          <p class="text-muted">Professional arrives at your doorstep</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Daily Home Tip Section -->
+<section class="py-5 daily-tip-section">
+  <div class="container-fluid px-0">
+    <div class="tip-banner">
+      <div class="tip-overlay"></div>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-2 text-center">
+            <div class="tip-bulb">💡</div>
+          </div>
+          <div class="col-md-10">
+            <div class="tip-badge">🏡 TIP OF THE DAY</div>
+            <h3 class="tip-heading">{{dailyTip}}</h3>
+            <p class="tip-subtext">Keep your home in perfect condition with our daily expert tips!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Before vs After Section -->
+<section class="py-5 before-after-section">
+  <div class="container-fluid px-5">
+    <div class="row text-center mb-5">
+      <div class="col-12">
+        <h2 class="fw-bold section-heading">Before & After — See the Magic We Create ✨</h2>
+        <p class="section-subheading">From messy to magnificent in just one service</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="ba-card before-card">
+          <div class="ba-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&h=500&fit=crop&auto=format" alt="Before" class="ba-image">
+            <div class="ba-overlay before-overlay">
+              <div class="ba-label">BEFORE</div>
+            </div>
+          </div>
+          <div class="ba-content">
+            <h4>😞 Messy & Cluttered</h4>
+            <p>Dirty surfaces, grease buildup, and disorganized spaces</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="ba-card after-card">
+          <div class="ba-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&h=500&fit=crop&auto=format" alt="After" class="ba-image">
+            <div class="ba-overlay after-overlay">
+              <div class="ba-label">AFTER</div>
+            </div>
+          </div>
+          <div class="ba-content">
+            <h4>✨ Sparkling Clean</h4>
+            <p>Fresh, organized, and professionally cleaned spaces</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <p class="transformation-text">Professional cleaning that delivers real, visible results — every single time.</p>
+      <div class="service-badges">
+        <span class="badge-pill">Kitchen Cleaning</span>
+        <span class="badge-separator">•</span>
+        <span class="badge-pill">Bathroom Deep Clean</span>
+        <span class="badge-separator">•</span>
+        <span class="badge-pill">Home Sanitization</span>
+      </div>
+    </div>
+  </div>
+</section>
+

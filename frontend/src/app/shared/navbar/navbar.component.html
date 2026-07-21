@@ -1,0 +1,35 @@
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <strong>HomeCare Services</strong>
+    </a>
+    
+    <button class="navbar-toggler" type="button" onclick="toggleNav()">
+      <span>☰</span>
+    </button>
+    
+    <div class="navbar-nav" id="navbarNav">
+      <div class="nav-left">
+        <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+        <a class="nav-link" routerLink="/services" routerLinkActive="active" *ngIf="isLoggedIn">Services</a>
+        <a class="nav-link" routerLink="/booking" routerLinkActive="active" *ngIf="isLoggedIn">Book Services</a>
+        <a class="nav-link" routerLink="/house-care-tips" routerLinkActive="active" *ngIf="isLoggedIn">Care Tips</a>
+        <a class="nav-link" routerLink="/maintenance-calendar" routerLinkActive="active" *ngIf="isLoggedIn">Calendar</a>
+        <span class="nav-divider" *ngIf="isLoggedIn">|</span>
+        <a class="nav-link" routerLink="/about-us" routerLinkActive="active">About</a>
+        <a class="nav-link" routerLink="/contact-us" routerLinkActive="active">Contact</a>
+        <a class="nav-link nav-icon" routerLink="/notifications" routerLinkActive="active" *ngIf="isLoggedIn">🔔</a>
+      </div>
+      
+      <div class="nav-right" *ngIf="!isLoggedIn">
+        <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+        <a class="nav-link" routerLink="/register" routerLinkActive="active">Register</a>
+      </div>
+      
+      <div class="nav-right" *ngIf="isLoggedIn">
+        <a class="nav-link" routerLink="/profile" routerLinkActive="active">👤</a>
+        <button class="btn btn-outline-danger btn-sm" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

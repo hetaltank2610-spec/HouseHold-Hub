@@ -1,0 +1,189 @@
+<div class="booking-page">
+  <!-- Hero Banner with Image -->
+  <div class="hero-banner">
+    <img src="https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=1600" alt="Home Services">
+    <div class="hero-overlay">
+      <h1>Book Your Service Today</h1>
+      <p>Professional home services at your fingertips</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="booking-wrapper">
+      <!-- Form Section -->
+      <div class="form-section">
+        <div class="form-header">
+          <h2>Schedule Your Service</h2>
+          <p>Fill in the details below</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #bookingForm="ngForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>👤 Full Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                [(ngModel)]="name" 
+                name="name" 
+                required
+                placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+              <label>📱 Mobile Number</label>
+              <input 
+                type="tel" 
+                class="form-control" 
+                [(ngModel)]="mobile" 
+                name="mobile" 
+                required
+                placeholder="+91 98765 43210">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>🏷️ Service Category</label>
+              <select 
+                class="form-control" 
+                [(ngModel)]="category" 
+                name="category" 
+                (change)="onCategoryChange()"
+                required>
+                <option value="">Select category</option>
+                <option *ngFor="let cat of categories" [value]="cat.name">{{cat.name}}</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>🔧 Service Type</label>
+              <select 
+                class="form-control" 
+                [(ngModel)]="serviceType" 
+                name="serviceType" 
+                [disabled]="!category"
+                required>
+                <option value="">Select service</option>
+                <option *ngFor="let service of availableServices" [value]="service">{{service}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>📅 Preferred Date</label>
+              <input 
+                type="date" 
+                class="form-control" 
+                id="date"
+                [(ngModel)]="date" 
+                name="date" 
+                required>
+            </div>
+
+            <div class="form-group">
+              <label>⏰ Preferred Time</label>
+              <input 
+                type="time" 
+                class="form-control" 
+                [(ngModel)]="time" 
+                name="time" 
+                required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>📍 Complete Address</label>
+            <textarea 
+              class="form-control" 
+              rows="3" 
+              [(ngModel)]="address" 
+              name="address" 
+              required
+              placeholder="House/Flat No., Street, Area, City, Pincode"></textarea>
+          </div>
+
+          <div class="alert alert-success" *ngIf="successMessage">
+            {{successMessage}}
+          </div>
+          
+          <div class="alert alert-danger" *ngIf="errorMessage">
+            {{errorMessage}}
+          </div>
+
+          <button type="submit" class="btn-submit">Confirm Booking</button>
+        </form>
+      </div>
+
+      <!-- Sidebar Section -->
+      <div class="sidebar-section">
+        <div class="feature-card">
+          <div class="feature-image">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600" alt="Professional Service">
+            <div class="image-badge">Verified</div>
+          </div>
+          <div class="feature-content">
+            <h3>Professional Experts</h3>
+            <p>Verified and trained professionals for quality service</p>
+          </div>
+        </div>
+
+        <div class="benefits-card">
+          <h3>Why Book With Us</h3>
+          <div class="benefit-item">
+            <div class="benefit-icon">⚡</div>
+            <div>
+              <h4>Same Day Service</h4>
+              <p>Quick response and scheduling</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">💰</div>
+            <div>
+              <h4>Best Prices</h4>
+              <p>Competitive rates guaranteed</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">⭐</div>
+            <div>
+              <h4>Quality Assured</h4>
+              <p>100% satisfaction or money back</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Tips Section -->
+  <div class="tips-section">
+    <div class="tips-container">
+      <h2>📋 Quick Booking Tips</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <span class="tip-icon">📅</span>
+          <h3>Book in Advance</h3>
+          <p>Schedule at least 24 hours ahead for better availability</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">📍</span>
+          <h3>Accurate Address</h3>
+          <p>Provide complete address with landmarks for easy location</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">📞</span>
+          <h3>Stay Available</h3>
+          <p>Keep your phone accessible for confirmation calls</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">💬</span>
+          <h3>Clear Requirements</h3>
+          <p>Specify your service needs clearly in the form</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

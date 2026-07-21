@@ -1,0 +1,202 @@
+<div class="homecare-tips-page">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-container">
+      <!-- Left Side: Connected Info Line -->
+      <div class="left-side">
+        <div class="info-line-wrapper">
+          <!-- Top Boxes -->
+          <div class="service-box top" style="left: 20%;">
+            <div class="box-content">🧹 Cleaning</div>
+            <div class="connector-line"></div>
+          </div>
+          <div class="service-box top" style="left: 50%;">
+            <div class="box-content">⚡ Electrical</div>
+            <div class="connector-line"></div>
+          </div>
+          <div class="service-box top" style="left: 80%;">
+            <div class="box-content">🔨 Carpentry</div>
+            <div class="connector-line"></div>
+          </div>
+          
+          <!-- Center Horizontal Line with Dots -->
+          <div class="center-line">
+            <div class="dot" style="left: 20%;"></div>
+            <div class="dot" style="left: 50%;"></div>
+            <div class="dot" style="left: 80%;"></div>
+          </div>
+          
+          <!-- Bottom Boxes -->
+          <div class="service-box bottom" style="left: 35%;">
+            <div class="connector-line"></div>
+            <div class="box-content">🔧 Plumbing</div>
+          </div>
+          <div class="service-box bottom" style="left: 65%;">
+            <div class="connector-line"></div>
+            <div class="box-content">🌿 Gardening</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Side: Content -->
+      <div class="right-content">
+        <h1>Professional Home Care Tips</h1>
+        <p>Expert advice to maintain your home efficiently and effectively. Discover proven strategies from professionals to keep your home in perfect condition.</p>
+        <div class="features">
+          <div class="feature">✓ Trusted by 10,000+ homeowners</div>
+          <div class="feature">✓ Professional service providers</div>
+          <div class="feature">✓ 24/7 customer support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips Section Heading -->
+  <div class="tips-heading-section">
+    <h2 class="tips-main-heading">Essential Home Care Tips</h2>
+    <p class="tips-subheading">Expert advice to keep your home in perfect condition</p>
+  </div>
+
+  <!-- Professional Tips Grid -->
+  <div class="tips-wrapper">
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">01</span>
+          <span class="tip-icon">🧹</span>
+        </div>
+        <h3>Daily Cleaning Routine</h3>
+        <p>Maintain kitchen hygiene by wiping counters daily with disinfectant to prevent bacterial growth</p>
+        <button class="see-more-btn" (click)="openModal(1)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">02</span>
+          <span class="tip-icon">🏠</span>
+        </div>
+        <h3>Regular Vacuuming</h3>
+        <p>Vacuum carpets twice weekly to eliminate dust, allergens, and maintain indoor air quality</p>
+        <button class="see-more-btn" (click)="openModal(2)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">03</span>
+          <span class="tip-icon">🔧</span>
+        </div>
+        <h3>Plumbing Inspection</h3>
+        <p>Check pipes and faucets monthly for leaks to prevent water damage and reduce utility costs</p>
+        <button class="see-more-btn" (click)="openModal(3)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">04</span>
+          <span class="tip-icon">❄️</span>
+        </div>
+        <h3>AC Maintenance</h3>
+        <p>Service air conditioning units bi-annually to ensure optimal performance and energy efficiency</p>
+        <button class="see-more-btn" (click)="openModal(4)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">05</span>
+          <span class="tip-icon">⚡</span>
+        </div>
+        <h3>Electrical Safety</h3>
+        <p>Avoid overloading outlets and replace damaged cords immediately to prevent fire hazards</p>
+        <button class="see-more-btn" (click)="openModal(5)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">06</span>
+          <span class="tip-icon">🚨</span>
+        </div>
+        <h3>Smoke Detector Testing</h3>
+        <p>Test smoke alarms monthly and replace batteries twice yearly for continuous home safety</p>
+        <button class="see-more-btn" (click)="openModal(6)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">07</span>
+          <span class="tip-icon">💡</span>
+        </div>
+        <h3>Energy Efficiency</h3>
+        <p>Switch to LED lighting to reduce electricity consumption by up to 75% and lower bills</p>
+        <button class="see-more-btn" (click)="openModal(7)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">08</span>
+          <span class="tip-icon">📦</span>
+        </div>
+        <h3>Home Organization</h3>
+        <p>Declutter systematically using labeled storage solutions to maximize space efficiency</p>
+        <button class="see-more-btn" (click)="openModal(8)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">09</span>
+          <span class="tip-icon">🌿</span>
+        </div>
+        <h3>Indoor Plant Care</h3>
+        <p>Water plants according to species requirements and ensure proper drainage systems</p>
+        <button class="see-more-btn" (click)="openModal(9)">
+          See More
+        </button>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <span class="tip-number">10</span>
+          <span class="tip-icon">🛡️</span>
+        </div>
+        <h3>Pest Prevention</h3>
+        <p>Seal entry points and maintain cleanliness to prevent pest infestations naturally</p>
+        <button class="see-more-btn" (click)="openModal(10)">
+          See More
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Dialog -->
+  <div class="modal-overlay" *ngIf="selectedTip" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeModal()">×</button>
+      <div class="modal-header">
+        <span class="modal-icon">{{ getTipData(selectedTip).icon }}</span>
+        <h2>{{ getTipData(selectedTip).title }}</h2>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">{{ getTipData(selectedTip).description }}</p>
+        <h3>Additional Expert Tips:</h3>
+        <ul class="modal-tips-list">
+          <li *ngFor="let tip of getTipData(selectedTip).extraTips">✓ {{ tip }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

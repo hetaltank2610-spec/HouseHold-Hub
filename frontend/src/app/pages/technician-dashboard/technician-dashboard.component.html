@@ -1,0 +1,159 @@
+<div class="dashboard-page">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="tech-avatar">🔧</div>
+      <h3>{{technician?.name}}</h3>
+      <p>{{technician?.category}}</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item" [class.active]="activeTab === 'bookings'" (click)="activeTab = 'bookings'">
+        <span class="nav-icon">📋</span>
+        <span>Bookings</span>
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'services'" (click)="activeTab = 'services'">
+        <span class="nav-icon">⚙️</span>
+        <span>My Services</span>
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'add-service'" (click)="activeTab = 'add-service'">
+        <span class="nav-icon">➕</span>
+        <span>Add Service</span>
+      </button>
+      <button class="nav-item logout" (click)="logout()">
+        <span class="nav-icon">🚪</span>
+        <span>Logout</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="content-header">
+      <h1>{{activeTab === 'bookings' ? 'Service Bookings' : activeTab === 'services' ? 'My Services' : 'Add New Service'}}</h1>
+    </div>
+
+    <!-- Bookings Tab -->
+    <div class="content-body" *ngIf="activeTab === 'bookings'">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon pending">📋</div>
+          <div class="stat-info">
+            <h3>{{getPendingCount()}}</h3>
+            <p>Pending</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon accepted">✅</div>
+          <div class="stat-info">
+            <h3>{{getAcceptedCount()}}</h3>
+            <p>Accepted</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon completed">🎉</div>
+          <div class="stat-info">
+            <h3>{{getCompletedCount()}}</h3>
+            <p>Completed</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bookings-list">
+        <div class="booking-card" *ngFor="let booking of bookings">
+          <div class="booking-header">
+            <div>
+              <h3>{{booking.customerName}}</h3>
+              <p class="service-name">{{booking.service}}</p>
+            </div>
+            <span class="status-badge" [class]="booking.status">{{booking.status}}</span>
+          </div>
+          
+          <div class="booking-details">
+            <div class="detail-item">
+              <span class="detail-icon">📅</span>
+              <span>{{booking.date}}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🕐</span>
+              <span>{{booking.time}}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">📍</span>
+              <span>{{booking.address}}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">💰</span>
+              <span>{{booking.price}}</span>
+            </div>
+          </div>
+
+          <div class="booking-actions" *ngIf="booking.status === 'pending'">
+            <button class="btn-accept" (click)="acceptBooking(booking)">Accept</button>
+            <button class="btn-reject" (click)="rejectBooking(booking)">Reject</button>
+          </div>
+
+          <div class="booking-actions" *ngIf="booking.status === 'accepted'">
+            <button class="btn-complete" (click)="completeBooking(booking)">Mark as Completed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Tab -->
+    <div class="content-body" *ngIf="activeTab === 'services'">
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of categoryServices">
+          <div class="service-header">
+            <h3>{{service.name}}</h3>
+            <button class="btn-delete" (click)="deleteService(service.id)">🗑️</button>
+          </div>
+          <div class="service-info">
+            <div class="info-row">
+              <span class="label">Price:</span>
+              <span class="value">{{service.price}}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Duration:</span>
+              <span class="value">{{service.duration}}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Description:</span>
+              <span class="value">{{service.description}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Service Tab -->
+    <div class="content-body" *ngIf="activeTab === 'add-service'">
+      <div class="add-service-form">
+        <form (ngSubmit)="addService()">
+          <div class="form-group">
+            <label>Service Name</label>
+            <input type="text" [(ngModel)]="newService.name" name="name" placeholder="e.g., Premium House Cleaning" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price</label>
+              <input type="text" [(ngModel)]="newService.price" name="price" placeholder="e.g., ₹500" required>
+            </div>
+            <div class="form-group">
+              <label>Duration</label>
+              <input type="text" [(ngModel)]="newService.duration" name="duration" placeholder="e.g., 2 hours" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea [(ngModel)]="newService.description" name="description" rows="4" placeholder="Describe your service..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Add Service</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

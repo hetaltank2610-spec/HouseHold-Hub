@@ -1,0 +1,71 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="text-primary mb-4">Welcome, {{username}}!</h2>
+    </div>
+  </div>
+
+  <!-- Quick Service Booking -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <h4 class="text-success mb-3">Quick Service Booking</h4>
+      <div class="row g-3">
+        <div class="col-md-3" *ngFor="let service of quickServices">
+          <div class="card service-card text-center p-3">
+            <div class="card-body">
+              <div class="display-4 mb-2">{{service.icon}}</div>
+              <h6 class="card-title">{{service.name}}</h6>
+              <button class="btn btn-sm btn-primary" (click)="bookService(service.name)">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Bookings -->
+  <div class="row">
+    <div class="col-12">
+      <h4 class="text-success mb-3">Recent Bookings</h4>
+      <div class="card">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Service</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let booking of recentBookings">
+                  <td>#{{booking.id}}</td>
+                  <td>{{booking.service}}</td>
+                  <td>{{booking.date}}</td>
+                  <td>
+                    <span class="badge" 
+                          [class.bg-success]="booking.status === 'Completed'"
+                          [class.bg-warning]="booking.status === 'In Progress'"
+                          [class.bg-info]="booking.status === 'Scheduled'">
+                      {{booking.status}}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="row mt-4">
+    <div class="col-12 text-center">
+      <button class="btn btn-primary me-3" routerLink="/booking">Book New Service</button>
+      <button class="btn btn-outline-primary" routerLink="/services">View All Services</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,177 @@
+<div class="profile-page">
+  <div class="profile-header">
+    <div class="header-bg"></div>
+    <div class="container">
+      <div class="profile-card-header">
+        <div class="avatar-section">
+          <div class="avatar">{{user?.name?.charAt(0)}}</div>
+          <button class="edit-avatar-btn">📷</button>
+        </div>
+        <div class="user-info">
+          <h1>{{user?.name}}</h1>
+          <p>{{user?.email}}</p>
+          <span class="status-badge">✓ Active Member</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container profile-content">
+    <div class="content-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Personal Info Card -->
+        <div class="info-card">
+          <div class="card-header">
+            <h3>👤 Personal Information</h3>
+            <button class="btn-edit">✏️ Edit</button>
+          </div>
+          <div class="card-body">
+            <div class="info-row">
+              <span class="label">Full Name</span>
+              <span class="value">{{user?.name}}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Email Address</span>
+              <span class="value">{{user?.email}}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Phone Number</span>
+              <span class="value">{{userProfile.phone || 'Not provided'}}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Address</span>
+              <span class="value">{{userProfile.address || 'Not provided'}}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Member Since</span>
+              <span class="value">{{userProfile.memberSince || 'N/A'}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Settings Card -->
+        <div class="info-card">
+          <div class="card-header">
+            <h3>⚙️ Account Settings</h3>
+          </div>
+          <div class="card-body">
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-title">Email Notifications</span>
+                <span class="setting-desc">Receive booking updates via email</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" [checked]="userProfile.notifications.email" (change)="updateNotification('email', $event)">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-title">SMS Notifications</span>
+                <span class="setting-desc">Get SMS alerts for bookings</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" [checked]="userProfile.notifications.sms" (change)="updateNotification('sms', $event)">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-title">Marketing Emails</span>
+                <span class="setting-desc">Receive offers and promotions</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" [checked]="userProfile.notifications.marketing" (change)="updateNotification('marketing', $event)">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <!-- Stats Card -->
+        <div class="stats-card">
+          <h3>📊 Your Activity</h3>
+          <div class="stats-grid" *ngIf="!loading">
+            <div class="stat-item">
+              <div class="stat-icon">📅</div>
+              <div class="stat-info">
+                <span class="stat-value">{{stats.totalBookings}}</span>
+                <span class="stat-label">Total Bookings</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">✅</div>
+              <div class="stat-info">
+                <span class="stat-value">{{stats.completedBookings}}</span>
+                <span class="stat-label">Completed</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">⏳</div>
+              <div class="stat-info">
+                <span class="stat-value">{{stats.pendingBookings}}</span>
+                <span class="stat-label">Pending</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">💰</div>
+              <div class="stat-info">
+                <span class="stat-value">₹{{stats.totalSpent}}</span>
+                <span class="stat-label">Total Spent</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="loading" style="text-align: center; padding: 20px; color: #64748b;">
+            Loading stats...
+          </div>
+        </div>
+
+        <!-- Quick Actions Card -->
+        <div class="actions-card">
+          <h3>⚡ Quick Actions</h3>
+          <div class="actions-grid">
+            <button class="action-btn">
+              <span class="action-icon">📅</span>
+              <span>Book Service</span>
+            </button>
+            <button class="action-btn">
+              <span class="action-icon">📋</span>
+              <span>My Bookings</span>
+            </button>
+            <button class="action-btn">
+              <span class="action-icon">💳</span>
+              <span>Payment History</span>
+            </button>
+            <button class="action-btn">
+              <span class="action-icon">🔒</span>
+              <span>Change Password</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Security Card -->
+        <div class="security-card">
+          <h3>🔐 Security</h3>
+          <div class="security-item">
+            <div class="security-info">
+              <span class="security-title">Password</span>
+              <span class="security-desc">Last changed 30 days ago</span>
+            </div>
+            <button class="btn-change">Change</button>
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <span class="security-title">Two-Factor Authentication</span>
+              <span class="security-desc">Not enabled</span>
+            </div>
+            <button class="btn-enable">Enable</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

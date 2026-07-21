@@ -1,0 +1,15 @@
+{
+  "name": "homecare-services",
+  "version": "1.0.0",
+  "description": "HomeCare Services Full Stack Application",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "install-all": "cd frontend && npm install && cd ../backend && npm install",
+    "start-backend": "cd backend && npm start",
+    "start-frontend": "cd frontend && npm start"
+  },
+  "keywords": ["angular", "nodejs", "express", "home-services"],
+  "author": "HomeCare Services",
+  "license": "MIT"
+}

@@ -1,0 +1,143 @@
+<div class="dashboard-page">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>{{category}}</h2>
+      <p>Manager Panel</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item" [class.active]="currentView === 'overview'" (click)="switchView('overview')">
+        <span class="icon">📊</span>
+        <span>Overview</span>
+      </a>
+      <a class="nav-item" [class.active]="currentView === 'services'" (click)="switchView('services')">
+        <span class="icon">🛠️</span>
+        <span>Services</span>
+        <span class="count-badge" *ngIf="services.length > 0">{{services.length}}</span>
+      </a>
+      <a class="nav-item">
+        <span class="icon">📅</span>
+        <span>Bookings</span>
+        <span class="count-badge" *ngIf="getTotalBookings() > 0">{{getTotalBookings()}}</span>
+      </a>
+      <a class="nav-item">
+        <span class="icon">🚪</span>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="top-bar">
+      <div class="welcome-section">
+        <h1>Welcome, {{user?.name}}! 👋</h1>
+        <p>{{category}} services dashboard</p>
+      </div>
+    </div>
+
+    <!-- Overview View -->
+    <div *ngIf="currentView === 'overview'">
+      <div class="stats-grid">
+        <div class="stat-card purple">
+          <div class="stat-content">
+            <div class="stat-info">
+              <p class="stat-label">Total Services</p>
+              <h3 class="stat-value">{{services.length}}</h3>
+            </div>
+            <div class="stat-icon">🛠️</div>
+          </div>
+        </div>
+
+        <div class="stat-card blue">
+          <div class="stat-content">
+            <div class="stat-info">
+              <p class="stat-label">Total Bookings</p>
+              <h3 class="stat-value">{{getTotalBookings()}}</h3>
+            </div>
+            <div class="stat-icon">📅</div>
+          </div>
+        </div>
+
+        <div class="stat-card green">
+          <div class="stat-content">
+            <div class="stat-info">
+              <p class="stat-label">Revenue</p>
+              <h3 class="stat-value">₹{{getRevenue()}}</h3>
+            </div>
+            <div class="stat-icon">💰</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services List View with Images -->
+    <div *ngIf="currentView === 'services'">
+      <div class="section">
+        <div class="section-header">
+          <h2>{{category}} - All Services ({{services.length}})</h2>
+          <button class="btn-primary" (click)="openAddForm()">+ Add Service</button>
+        </div>
+
+        <div *ngIf="loading" style="text-align: center; padding: 40px;">
+          <p>Loading services...</p>
+        </div>
+
+        <div *ngIf="!loading && services.length === 0" style="text-align: center; padding: 40px;">
+          <p>No services yet. Click "Add Service" to create one.</p>
+        </div>
+
+        <div class="modal-services-grid" *ngIf="!loading && services.length > 0">
+          <div class="modal-service-card" *ngFor="let service of services">
+            <div class="modal-service-image">
+              <img [src]="getServiceImage(service.name)" [alt]="service.name">
+            </div>
+            <div class="modal-service-info">
+              <h4>{{service.name}}</h4>
+              <p class="service-desc">{{service.description}}</p>
+              <div class="modal-service-footer">
+                <span class="modal-service-price">{{service.price}}</span>
+                <span class="modal-service-bookings">{{service.bookings || 0}} bookings</span>
+              </div>
+              <div class="service-actions-bottom">
+                <button class="btn-edit" (click)="openEditForm(service)">✏️ Edit</button>
+                <button class="btn-delete" (click)="deleteService(service._id)">🗑️ Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" *ngIf="showForm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>{{editMode ? 'Edit' : 'Add'}} Service</h3>
+        <button class="close-btn" (click)="closeForm()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="currentService.name" placeholder="Service name">
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="text" [(ngModel)]="currentService.price" placeholder="₹500">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="currentService.description" placeholder="Service description"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image URL (Optional)</label>
+          <input type="text" [(ngModel)]="currentService.image" placeholder="https://example.com/image.jpg">
+          <small style="color: #666; font-size: 12px; display: block; margin-top: 5px;">Or upload from computer:</small>
+          <input type="file" accept="image/*" (change)="onImageUpload($event)" style="margin-top: 8px;">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeForm()">Cancel</button>
+        <button class="btn-save" (click)="saveService()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
